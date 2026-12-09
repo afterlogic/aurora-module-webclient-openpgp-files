@@ -356,6 +356,15 @@ class Module extends \Aurora\System\Module\AbstractWebclientModule
                                         $this->aPublicFileData['ExpireDate'] = isset($aData['ExpireDate']) ? $aData['ExpireDate'] : null;
                                     }
 
+                                    $sVueHtml = $oCoreClientModule instanceof \Aurora\Modules\CoreWebclient\Module
+                                        ? $oCoreClientModule->RenderVueDesktop([
+                                            'OpenPgpFilesWebclient' => ['PublicFileData' => $this->aPublicFileData],
+                                        ])
+                                        : null;
+                                    if ($sVueHtml !== null) {
+                                        $mResult = $sVueHtml;
+                                        return;
+                                    }
                                     $mResult = \strtr(
                                         $sResult,
                                         [
